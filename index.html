@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SW24 Development</title>
+    <link rel="stylesheet" href="../Css/Style.css" />
+
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <!-- SweetAlert -->
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body class="bg-light">
+    <div class="container my-5">
+      <div class="row">
+        <div class="col-md-12 bg-white shadow-lg p-4 rounded-4">
+          <div
+            class="d-flex bg-primary justify-content-between align-items-center p-2 w-100 flex-wrap gap-2"
+          >
+            <!-- Heading -->
+            <div>
+              <h1 class="text-white fw-bold animate__animated animate__bounce">
+                SW24 Development
+              </h1>
+            </div>
+            <!-- Search + Buttons -->
+            <div class="d-flex gap-2 flex-wrap">
+              <!-- Search -->
+              <div class="input-group">
+                <input
+                  type="search"
+                  class="form-control"
+                  placeholder="Search"
+                  class="search"
+                />
+                <button  class="btn btn-light" type="button">
+                  <i class="fa fa-search"></i>
+                </button>
+              </div>
+              <!-- Delete All -->
+              <!-- <button class="btn btn-danger fw-bold delete-all" id="deleteBtn">
+                <i class="fa fa-minus"></i> Delete All
+              </button> -->
+              <!-- Add New User -->
+              <button class="btn btn-success fw-bold add-btn "  data-bs-toggle="modal" data-bs-target="#myModal" id="addUserBtn">
+                <i class="fa fa-plus"></i> Add New User
+              </button>
+            </div>
+          </div>
+          <div class="row mt-2">
+        <div class="col-md-12 mt-4 ">
+          <table class="table table-striped text-center">
+            <thead>
+              <tr>
+                <th class="fw-bold">ID</th>
+                <th class="fw-bold">Profile</th>
+                <th class="fw-bold">Name</th>
+                <th class="fw-bold">Email</th>              
+                <th class="fw-bold">Mobile</th>
+                <th class="fw-bold">DOB</th>
+                <th class="fw-bold">Action</th>
+              </tr>
+            </thead>
+            <tbody class="regList">
+            
+            </tbody>
+          </table>
+        </div>
+      </div>
+        </div>
+        
+      </div>
+      <div class="modal fade my-5 animate__animated animate__zoomIn" id="myModal" tabindex="-1" aria-hidden="true"id="myModal">
+        <div class="modal-dialog  modal-lg">
+          <div class="modal-content">
+            <div class="modal-header bg-primary">
+              <h4 class="fw-bold text-white">Add New User</h4>
+              <button class="btn-close bg-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <form class="register-form">
+                <div class="input-group mb-3">
+                  <span name="" class="input-group-text">Name</span>
+                  <input type="text"  class="form-control" id="">
+                </div>
+
+                 <div class="input-group mb-3">
+                  <span name="" class="input-group-text">Email</span>
+                  <input type="email"  class="form-control" id="">
+                </div>
+
+                 <div class="input-group mb-3">
+                  <span name="" class="input-group-text">Moblice</span>
+                  <input type="number" required  class="form-control" id="">
+                </div>
+
+                 <div class="input-group mb-3">
+                  <span name="" class="input-group-text">DOB</span>
+                  <input type="date" required  class="form-control" id="">
+                </div>
+
+                 <div class="input-group mb-3">
+                  <span name="" class="input-group-text">Profile</span>
+                  <input type="file"  class="form-control" id="">
+                </div>
+
+                 <div class="input-group mb-3 w-100 d-flex justify-content-end align-items-center ">
+                 <button disabled class=" btn fw-bold btn-danger" type="button">Update</button>
+                 <button class="btn fw-bold btn-primary mx-1" type="submit">Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+
+    <!-- ]]]]<script>
+      // SweetAlert for Add New User
+      document
+        .getElementById("addUserBtn")
+        .addEventListener("click", function () {
+          swal("Success!", "New user added successfully!", "success");
+        });
+
+      // SweetAlert for Delete All
+      document
+        .getElementById("deleteBtn")
+        .addEventListener("click", function () {
+          swal({
+            title: "Are you sure?",
+            text: "Once deleted, all users will be removed!",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+          }).then((willDelete) => {
+            if (willDelete) {
+              swal("All users have been deleted!", {
+                icon: "success",
+              });
+            } else {
+              swal("Your users are safe!");
+            }
+          });
+        });
+    </script> -->
+  </body>
+  <script src="../Javascript/Style.js"></script>
+</html>
